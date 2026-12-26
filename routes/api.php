@@ -55,6 +55,8 @@ Route::group(['middleware' => ['system.user']], function () {
 
 });
 
+    Route::post('/chat-public', [AuthController::class, 'chatPublic']);
+
 // Tạp hóa
 // ->middleware('permission:product.view,1');
 

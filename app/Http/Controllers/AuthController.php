@@ -6,6 +6,7 @@ use App\Models\Authorization\SystemUser;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Authorization\Client;
 use App\Http\Requests\Auth\loginRequest;
+use App\Events\TestMessageEvent;
 
 
 class AuthController extends Controller
@@ -136,4 +137,20 @@ class AuthController extends Controller
             'user' => $client
         ], 200);
     }
+
+
+    public function chatPublic(Request $request)
+    {
+        $data = $request->all();
+        event(new TestMessageEvent($data));
+        return response()->json([
+            'status' => true,
+            'message' => 'Chat public thành công',
+        ]);
+    }
+
+
+
+
+
 }
