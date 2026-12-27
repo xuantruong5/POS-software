@@ -10,16 +10,16 @@ use App\Http\Controllers\LocationController;
 use App\Http\Controllers\SupplierController;
 
 
+use App\Http\Controllers\ChatController;
+
+
+
 use App\Http\Controllers\ProductController;
 
 
 Route::get('/test', [ClientController::class, 'test']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/login/google', [AuthController::class, 'loginGoogle']);
-Route::post('/client/login', [AuthController::class, 'Clientlogin']);
-
-
-
 Route::group(['middleware' => ['system.user']], function () {
     // Thông tin tài khoản
     Route::get('/user-system', [AuthController::class, 'userSystem']);
@@ -52,6 +52,20 @@ Route::group(['middleware' => ['system.user']], function () {
     Route::post('/store/price', [ProductController::class, 'storePriceList']);
     Route::post('/store-combo', [ProductController::class, 'storeComBo']);
     Route::post('/price/{id}/products/all', [ProductController::class, 'allProduct']);
+
+
+    // Chat nhân viên
+    Route::get('/chat/rooms', [ChatController::class, 'getStaffRooms']);
+    Route::post('/chat/room/sent-message', [ChatController::class, 'sentMessage']);
+    Route::post('/chat/room/history-message', [ChatController::class, 'historyMessage']);
+
+});
+Route::post('/client/login', [AuthController::class, 'Clientlogin']);
+Route::group(['prefix' => '/client', 'middleware' => 'clientMiddleware'], function () {
+    // Route::get('/room/{id}', [ChatController::class, 'getRoom']);    // client nhắn client
+    Route::get('/room/support', [ChatController::class, 'getSupportRoom']);
+    Route::post('/room/sent-message', [ChatController::class, 'sentMessage']);
+    Route::post('/room/history-message', [ChatController::class, 'historyMessage']);
 
 });
 

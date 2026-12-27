@@ -13,4 +13,11 @@ class DetailRoomClient extends Model
         'user_type',
         'joined_at',
     ];
+
+    const USER_CLIENT = 1;
+    const USER_STAFF = 2;
+    const USER_ADMIN = 3;
+    const USER_BOT = 4;
+
+
 }
